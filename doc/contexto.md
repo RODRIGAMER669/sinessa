@@ -2,7 +2,7 @@
 
 ## Problema del mundo real
 
-Una persona o equipo de personas han producido una película o un corto con pocos recursos, el problema que tienen que la producción les ha salido muy elaborada pero les falta la visibilidad suficiente para que sepa el mundo que existen.
+El principal problema que existe a la hora de producir un cortometraje siendo un grupo de estudiantes con bajos recursos es la falta de visibilidad y apoyo de este tipo de proyectos, desde sinessa queremos solucionar esto creando una portal que permita a los pequeños productores a recibir financiación directa de sus proyectos dandonse a conocer al mundo.
 
 ## Aplicaciones relacionadas
 
