@@ -1,4 +1,4 @@
-package es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.mvc.dto;
+package es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.rest.dto;
 
 import java.time.LocalDate;
 
