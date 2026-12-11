@@ -8,16 +8,16 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 
-import es.etg.daw.dawes.sinessa.pelicula.domain.model.Pelicula;
-import es.etg.daw.dawes.sinessa.pelicula.domain.repository.PeliculaRepository;
+import es.etg.daw.dawes.sinessa.corto.domain.model.Corto;
+import es.etg.daw.dawes.sinessa.corto.domain.repository.CortoRepository;
 
 @Repository
 public class CortoRepositoryMockImpl implements CortoRepository {
 
-    private final Map<Integer, Pelicula> peliculas = PeliculaFactory.getDemoData();
+    private final Map<Integer, Corto> peliculas = CortoFactory.getDemoData();
 
     @Override
-    public Pelicula save(Pelicula t) {
+    public Corto save(Corto t) {
         if (t.getId() == 0)
             t.setId(obtenerSiguienteId());
         peliculas.put(t.getId(), t);
@@ -28,9 +28,9 @@ public class CortoRepositoryMockImpl implements CortoRepository {
     private int obtenerSiguienteId() {
         int ultimo = 0;
         if (!peliculas.isEmpty()) {
-            Collection<Pelicula> lista = peliculas.values();
+            Collection<Corto> lista = peliculas.values();
 
-            for (Pelicula p : lista) {
+            for (Corto p : lista) {
                 ultimo = p.getId();
             }
 
@@ -39,12 +39,12 @@ public class CortoRepositoryMockImpl implements CortoRepository {
     }
 
     @Override
-    public List<Pelicula> getAll() {
+    public List<Corto> getAll() {
         return new ArrayList<>(peliculas.values());
     }
 
     @Override
-    public Optional<Pelicula> getById(Integer id) {
+    public Optional<Corto> getById(Integer id) {
         return Optional.ofNullable(peliculas.get(id));
     }
 
@@ -54,7 +54,7 @@ public class CortoRepositoryMockImpl implements CortoRepository {
     }
 
     @Override
-    public Optional<Pelicula> getByName(String name) {
+    public Optional<Corto> getByName(String name) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getByName'");
     }

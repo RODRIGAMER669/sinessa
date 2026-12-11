@@ -13,8 +13,8 @@ public class CreateCortoService {
 
     private final CreateCortoUseCase createCortoUseCase;
 
-    public Corto createPelicula(CreateCortoCommand comando) {
-        Corto pelicula = createCortoUseCase.create(comando);
-        return pelicula;
+    public Corto createCorto(CreateCortoCommand comando) {
+        Corto corto = createCortoUseCase.create(comando);
+        return corto;
     }
 }

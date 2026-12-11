@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.util.HtmlUtils;
 
 import es.etg.daw.dawes.sinessa.corto.application.command.CreateCortoCommand;
+import es.etg.daw.dawes.sinessa.corto.application.command.EditCortoCommand;
 import es.etg.daw.dawes.sinessa.corto.application.service.CreateCortoService;
 import es.etg.daw.dawes.sinessa.corto.application.service.DeleteCortoService;
 import es.etg.daw.dawes.sinessa.corto.application.service.EditCortoService;
@@ -28,16 +29,6 @@ import es.etg.daw.dawes.sinessa.corto.domain.model.Corto;
 import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mapper.CortoMapper;
 import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoRequest;
 import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoResponse;
-import es.etg.daw.dawes.sinessa.pelicula.application.command.CreatePeliculaCommand;
-import es.etg.daw.dawes.sinessa.pelicula.application.command.EditPeliculaCommand;
-import es.etg.daw.dawes.sinessa.pelicula.application.service.CreatePeliculaService;
-import es.etg.daw.dawes.sinessa.pelicula.application.service.DeletePeliculaService;
-import es.etg.daw.dawes.sinessa.pelicula.application.service.EditPeliculaService;
-import es.etg.daw.dawes.sinessa.pelicula.application.service.FindPeliculaService;
-import es.etg.daw.dawes.sinessa.pelicula.domain.model.Pelicula;
-import es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.mapper.PeliculaMapper;
-import es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.mvc.dto.PeliculaRequest;
-import es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.mvc.dto.PeliculaResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -105,8 +96,8 @@ public class CortoController {
     @ResponseBody
     @PutMapping("/{id}")
     public CortoResponse editCorto(@PathVariable int id, @RequestBody CortoRequest cortoRequest) {
-        EditPeliculaCommand comando = cortoMapper.toCommand(id, cortoRequest);
-        Pelicula pelicula = editCortoService.update(comando);
+        EditCortoCommand comando = cortoMapper.toCommand(id, cortoRequest);
+        Corto corto = editCortoService.update(comando);
         return cortoMapper.toResponse(corto);
     }
 
