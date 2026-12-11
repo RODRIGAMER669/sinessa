@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 @Configuration
 @RequiredArgsConstructor
-public class PeliculaConfig {
+public class CortoConfig {
 
     private final CortoRepository cortoRepository;
 

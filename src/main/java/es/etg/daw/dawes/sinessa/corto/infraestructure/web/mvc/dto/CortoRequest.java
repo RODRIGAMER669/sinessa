@@ -10,26 +10,26 @@ import jakarta.validation.constraints.Positive;
 
 public record CortoRequest(
     
-    @NotBlank (message = "{pelicula.valid.titulo.no_vacio}")
+    @NotBlank (message = "{corto.valid.titulo.no_vacio}")
     String titulo, 
     
-    @URL(message = "{pelicula.valid.imagen.url}")
+    @URL(message = "{corto.valid.imagen.url}")
     String imagen, 
     
-    @NotBlank (message = "{pelicula.valid.detalles.no_vacio}")
+    @NotBlank (message = "{corto.valid.detalles.no_vacio}")
     String detalles,
 
-    @NotBlank (message = "{pelicula.valid.sinopsis.no_vacio}")
+    @NotBlank (message = "{corto.valid.sinopsis.no_vacio}")
     String sinopsis, 
     
-    @NotBlank (message = "{pelicula.valid.genero.no_vacio}")
+    @NotBlank (message = "{corto.valid.genero.no_vacio}")
     String genero, 
     
-    @Positive (message = "{pelicula.valid.duracion.positiva}")
-    @NotNull (message = "{pelicula.valid.duracion.no_vacio}")
+    @Positive (message = "{corto.valid.duracion.positiva}")
+    @NotNull (message = "{corto.valid.duracion.no_vacio}")
     Integer duracion, 
     
-    @NotNull(message = "{pelicula.valid.fecha.no_vacia}")
+    @NotNull(message = "{corto.valid.fecha.no_vacia}")
     @DateTimeFormat(pattern = "dd/MM/yyyy")
     LocalDate fechaEstreno) {
 

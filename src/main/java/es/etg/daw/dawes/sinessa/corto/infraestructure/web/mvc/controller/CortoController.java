@@ -19,6 +19,15 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.util.HtmlUtils;
 
+import es.etg.daw.dawes.sinessa.corto.application.command.CreateCortoCommand;
+import es.etg.daw.dawes.sinessa.corto.application.service.CreateCortoService;
+import es.etg.daw.dawes.sinessa.corto.application.service.DeleteCortoService;
+import es.etg.daw.dawes.sinessa.corto.application.service.EditCortoService;
+import es.etg.daw.dawes.sinessa.corto.application.service.FindCortoService;
+import es.etg.daw.dawes.sinessa.corto.domain.model.Corto;
+import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mapper.CortoMapper;
+import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoRequest;
+import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoResponse;
 import es.etg.daw.dawes.sinessa.pelicula.application.command.CreatePeliculaCommand;
 import es.etg.daw.dawes.sinessa.pelicula.application.command.EditPeliculaCommand;
 import es.etg.daw.dawes.sinessa.pelicula.application.service.CreatePeliculaService;
@@ -33,21 +42,21 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @Controller
-@RequestMapping("/peliculas")
+@RequestMapping("/cortos")
 @RequiredArgsConstructor
 public class CortoController {
 
-    private final CreatePeliculaService createPeliculaService;
-    private final FindPeliculaService findPeliculaService;
-    private final DeletePeliculaService deletePeliculaService;
-    private final EditPeliculaService editPeliculaService;
-    private final PeliculaMapper peliculaMapper;
+    private final CreateCortoService createCortoService;
+    private final FindCortoService findCortoService;
+    private final DeleteCortoService deleteCortoService;
+    private final EditCortoService editCortoService;
+    private final CortoMapper cortoMapper;
 
     @PostMapping
     @ResponseBody
-    public String createPelicula(@Valid PeliculaRequest request) {
-        CreatePeliculaCommand comando = peliculaMapper.toCommand(request);
-        Pelicula pelicula = createPeliculaService.createPelicula(comando);
+    public String createPelicula(@Valid CortoRequest request) {
+        CreateCortoCommand comando = cortoMapper.toCommand(request);
+        Corto corto = createCortoService.createCorto(comando);
         return """
                 <!DOCTYPE html>
                 <html lang="es">
@@ -67,39 +76,38 @@ public class CortoController {
                   </body>
                 </html>
                 """.formatted(
-                pelicula.getId(),
-                pelicula.getTitulo(),
-                pelicula.getImagen(),
-                pelicula.getTitulo(),
-                pelicula.getDetalles(),
-                pelicula.getSinopsis(),
-                pelicula.getGenero(),
-                pelicula.getDuracion(),
-                pelicula.getFechaEstreno(),
-                pelicula.getFechaCreacion());
+                corto.getId(),
+                corto.getTitulo(),
+                corto.getImagen(),
+                corto.getTitulo(),
+                corto.getDetalles(),
+                corto.getSinopsis(),
+                corto.getGenero(),
+                corto.getDuracion(),
+                corto.getFechaCreacion());
     }
 
     @GetMapping
     @ResponseBody
-    public List<PeliculaResponse> allPeliculas() {
-        return findPeliculaService.findAll()
+    public List<CortoResponse> allCortos() {
+        return findCortoService.findAll()
                 .stream()
-                .map(peliculaMapper::toResponse)
+                .map(cortoMapper::toResponse)
                 .toList();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deletePelicula(@PathVariable int id) {
-        deletePeliculaService.delete(id);
+    public ResponseEntity<?> deleteCorto(@PathVariable int id) {
+        deleteCortoService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @ResponseBody
     @PutMapping("/{id}")
-    public PeliculaResponse editPelicula(@PathVariable int id, @RequestBody PeliculaRequest peliculaRequest) {
-        EditPeliculaCommand comando = peliculaMapper.toCommand(id, peliculaRequest);
-        Pelicula pelicula = editPeliculaService.update(comando);
-        return peliculaMapper.toResponse(pelicula);
+    public CortoResponse editCorto(@PathVariable int id, @RequestBody CortoRequest cortoRequest) {
+        EditPeliculaCommand comando = cortoMapper.toCommand(id, cortoRequest);
+        Pelicula pelicula = editCortoService.update(comando);
+        return cortoMapper.toResponse(corto);
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

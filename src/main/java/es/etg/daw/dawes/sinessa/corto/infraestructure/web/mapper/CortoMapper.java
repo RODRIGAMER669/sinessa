@@ -6,6 +6,8 @@ import org.mapstruct.Mapping;
 import es.etg.daw.dawes.sinessa.corto.application.command.CreateCortoCommand;
 import es.etg.daw.dawes.sinessa.corto.application.command.EditCortoCommand;
 import es.etg.daw.dawes.sinessa.corto.domain.model.Corto;
+import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoRequest;
+import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoResponse;
 
 
 
@@ -14,7 +16,7 @@ public interface CortoMapper {
 
     CreateCortoCommand toCommand(CortoRequest request);
 
-    CortoResponse toResponse(Corto pelicula);
+    CortoResponse toResponse(Corto corto);
 
     @Mapping(source = "id", target = "id")
     @Mapping(source = "request.imagen", target = "imagen")
