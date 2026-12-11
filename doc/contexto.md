@@ -2,11 +2,12 @@
 
 ## Problema del mundo real
 
-Un cine, cineclub o equipo que prepara una cartelera necesita mantener los datos de sus películas en un lugar común. Si cada interfaz conserva una copia propia, corregir títulos, fechas o sinopsis exige actualizar varios sitios y puede producir información distinta. Sinessa explora una solución pequeña: una API web que centraliza las operaciones básicas de un catálogo.
+El principal problema que existe a la hora de producir un cortometraje siendo un grupo de estudiantes con bajos recursos es la falta de visibilidad y apoyo de este tipo de proyectos, desde sinessa queremos solucionar esto creando una portal que permita a los pequeños productores a recibir financiación directa de sus proyectos dandonse a conocer al mundo.
 
 ## Aplicaciones relacionadas
 
-IMDb, FilmAffinity y Letterboxd permiten consultar información cinematográfica y, según el servicio, valorarla o crear listas. Sinessa tiene otro alcance: es un prototipo de administración de un catálogo propio mediante operaciones CRUD. No pretende competir en cobertura, comunidad ni cantidad de información con esos servicios; permite estudiar una API de gestión sencilla y ampliable.
+IMDb, FilmAffinity y Letterboxd permiten consultar información cinematográfica y, según el servicio, valorarla o crear listas. Sinessa tiene otro alcance: es un prototipo de administración de un catálogo propio en cual el usuario puede publicitar su producción para dar visibilidad al trabajo realizado. 
+
 
 ## Aportación y alcance
 
