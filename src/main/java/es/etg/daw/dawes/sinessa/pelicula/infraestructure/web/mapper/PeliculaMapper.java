@@ -6,8 +6,8 @@ import org.mapstruct.Mapping;
 import es.etg.daw.dawes.sinessa.pelicula.application.command.CreatePeliculaCommand;
 import es.etg.daw.dawes.sinessa.pelicula.application.command.EditPeliculaCommand;
 import es.etg.daw.dawes.sinessa.pelicula.domain.model.Pelicula;
-import es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.mvc.dto.PeliculaRequest;
-import es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.mvc.dto.PeliculaResponse;
+import es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.rest.dto.PeliculaRequest;
+import es.etg.daw.dawes.sinessa.pelicula.infraestructure.web.rest.dto.PeliculaResponse;
 
 @Mapper(componentModel = "spring")
 public interface PeliculaMapper {
