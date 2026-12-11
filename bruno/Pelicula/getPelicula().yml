@@ -1,0 +1,15 @@
+info:
+  name: getPelicula()
+  type: http
+
+http:
+  method: GET
+  url: "{{peliculaApi}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
