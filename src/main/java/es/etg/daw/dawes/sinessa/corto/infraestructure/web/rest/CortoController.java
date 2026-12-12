@@ -25,10 +25,18 @@ import es.etg.daw.dawes.sinessa.corto.infraestructure.web.rest.dto.CortoRequest;
 import es.etg.daw.dawes.sinessa.corto.infraestructure.web.rest.dto.CortoResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ProblemDetail;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/api/v1//cortos")
+@RequestMapping("/api/v1/cortos")
 @RequiredArgsConstructor
+@Tag(name = "Cortos", description = "Endpoints para consultar, registrar, actualizar y eliminar cortometrajes")
 public class CortoController {
 
     private final CreateCortoService createCortoService;
@@ -37,6 +45,8 @@ public class CortoController {
     private final EditCortoService editCortoService;
     private final CortoMapper cortoMapper;
 
+    @Operation(summary = "Listar todos los cortos", description = "Devuelve el listado completo de cortometrajes.")
+    @ApiResponse(responseCode = "200", description = "Listado de cortos")
     @GetMapping
     public ResponseEntity<List<CortoResponse>> allCortos() {
         List<CortoResponse> cortos = findCortoService.findAll()
@@ -48,6 +58,13 @@ public class CortoController {
 
     }
 
+    @Operation(summary = "Crear un corto", description = "Registra un nuevo cortometraje.")
+    @ApiResponses({
+        @ApiResponse(responseCode = "201", description = "Corto creado correctamente"),
+        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
+            content = @Content(mediaType = "application/problem+json",
+                            schema = @Schema(implementation = ProblemDetail.class)))
+    })
     @PostMapping
     public ResponseEntity<CortoResponse> createCorto(
             @Valid @RequestBody CortoRequest request) {
@@ -57,7 +74,7 @@ public class CortoController {
 
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
-                .path("/{id")
+                .path("/{id}")
                 .buildAndExpand(corto.getId())
                 .toUri();
 
@@ -66,6 +83,16 @@ public class CortoController {
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Actualizar un corto existente", description = "Modifica imagen, sinopsis y duración del corto indicado por su ID.")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Corto actualizado correctamente"),
+        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
+            content = @Content(mediaType = "application/problem+json",
+                            schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "500", description = "Error interno: el corto no existe",
+            content = @Content(mediaType = "application/problem+json",
+                            schema = @Schema(implementation = ProblemDetail.class)))
+    })
     public ResponseEntity<CortoResponse> editCorto(
         @PathVariable int id, 
         @Valid @RequestBody CortoRequest cortoRequest) {
