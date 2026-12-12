@@ -6,8 +6,8 @@ import org.mapstruct.Mapping;
 import es.etg.daw.dawes.sinessa.corto.application.command.CreateCortoCommand;
 import es.etg.daw.dawes.sinessa.corto.application.command.EditCortoCommand;
 import es.etg.daw.dawes.sinessa.corto.domain.model.Corto;
-import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoRequest;
-import es.etg.daw.dawes.sinessa.corto.infraestructure.web.mvc.dto.CortoResponse;
+import es.etg.daw.dawes.sinessa.corto.infraestructure.web.rest.dto.CortoRequest;
+import es.etg.daw.dawes.sinessa.corto.infraestructure.web.rest.dto.CortoResponse;
 
 
 
