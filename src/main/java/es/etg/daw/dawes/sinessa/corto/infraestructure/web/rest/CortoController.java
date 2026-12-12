@@ -61,9 +61,7 @@ public class CortoController {
     @Operation(summary = "Crear un corto", description = "Registra un nuevo cortometraje.")
     @ApiResponses({
         @ApiResponse(responseCode = "201", description = "Corto creado correctamente"),
-        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
-            content = @Content(mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)))
+        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
     @PostMapping
     public ResponseEntity<CortoResponse> createCorto(
@@ -86,12 +84,8 @@ public class CortoController {
     @Operation(summary = "Actualizar un corto existente", description = "Modifica imagen, sinopsis y duración del corto indicado por su ID.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Corto actualizado correctamente"),
-        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos",
-            content = @Content(mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class))),
-        @ApiResponse(responseCode = "500", description = "Error interno: el corto no existe",
-            content = @Content(mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)))
+        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        @ApiResponse(responseCode = "500", description = "Error interno: el corto no existe", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
     public ResponseEntity<CortoResponse> editCorto(
         @PathVariable int id, 
@@ -101,6 +95,11 @@ public class CortoController {
         return ResponseEntity.ok(cortoMapper.toResponse(corto));
     }
 
+    @Operation(summary = "Eliminar un corto", description = "Elimina el corto indicado por su ID.")
+    @ApiResponses({
+        @ApiResponse(responseCode = "204", description = "Corto eliminado correctamente"),
+        @ApiResponse(responseCode = "500", description = "Error interno: el corto no existe", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCorto(@PathVariable int id) {
         deleteCortoService.delete(id);
